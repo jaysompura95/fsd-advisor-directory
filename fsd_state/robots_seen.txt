@@ -1,0 +1,35 @@
+status=200 server=LiteSpeed content-type=text/plain len=428
+user-agent-sent=Mozilla/5.0 (compatible; FSD-intern-research-bot; contact: Jay Sompura)
+----
+User-agent: facebookexternalhit
+Disallow: /api/
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+User-agent: Mediapartners-Google
+Allow: /
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Yahoo-MMCrawler
+Allow: /
+User-agent: Yahoo-slurp
+Allow: /
+User-agent: slurp
+Allow: /
+
+User-agent: Msnbot
+Allow: /
+User-agent: MSNBot-media
+Allow: /
+User-agent: Bing Preview bot
+Allow: /
+
+
+User-agent: Twitterbot
+Allow: /
+
+
+User-agent: *
+Disallow: /
