@@ -58,5 +58,5 @@ jobs:
           RUNS=$(wc -l < fsd_state/runs.txt)
           if [ -f fsd_state/DONE ]; then echo "Finished."; exit 0; fi
           if [ -f fsd_state/BLOCKED ]; then echo "Blocked - see fsd_state/blockers.log"; exit 0; fi
-          if [ "$RUNS" -ge 20 ]; then echo "Run cap reached ($RUNS)"; exit 0; fi
+          if [ "$RUNS" -ge 5 ]; then echo "Run cap reached ($RUNS)"; exit 0; fi
           gh workflow run scrape.yml --ref main
