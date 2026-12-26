@@ -85,6 +85,12 @@ class Fetcher:
         except requests.RequestException as e:
             print(f"[robots] could not fetch robots.txt ({e}); continuing cautiously")
             return None
+        # evidence for the documentation: exactly what this client was served
+        STATE_DIR.mkdir(exist_ok=True)
+        (STATE_DIR / "robots_seen.txt").write_text(
+            f"status={r.status_code} server={r.headers.get('server')} "
+            f"content-type={r.headers.get('content-type')} len={len(r.text)}\n"
+            f"user-agent-sent={UA}\n----\n{r.text[:4000]}\n")
         if r.status_code == 200:
             rp = robotparser.RobotFileParser()
             rp.parse(r.text.splitlines())
