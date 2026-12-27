@@ -31,7 +31,7 @@ Build a clean, filterable Excel dataset of every advisor firm in the US director
 | Part | Deliverable | Status |
 |---|---|---|
 | 1 | Scrape the full directory into the `FSD directory` sheet (14 fields) + process documentation | ⛔ **Blocked** (see below) |
-| 2 | Interactive dashboard (location + digital-presence filters, KPIs, advisor table) | ⏸ Waiting on Part 1 data |
+| 2 | Interactive dashboard (location + digital-presence filters, KPIs, advisor table) | 🛠 Built ([`dashboard/index.html`](dashboard/index.html)); load the Part 1 workbook into it. Needs real data from Part 1 |
 
 ---
 
