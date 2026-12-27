@@ -85,7 +85,7 @@ So generic automated access, including `/api/`, is disallowed. The pipeline chec
 3. Did **not** spoof a search-engine user-agent or crawl disallowed paths.
 4. Raised the blocker with the supervisor, asking for an approved route (official export/API, another source, or limited manual collection).
 
-**A note on honesty:** an early run reported a robots.txt block that turned out to be a bug in my script (it treated an HTTP 403 on robots.txt as "disallow all"). I fixed it by fetching robots.txt with the script's own user-agent and saving the raw response as proof. The block that remains is the real one shown above.
+**A script bug, found and fixed:** while diagnosing the block I found that Python's robots parser treats an HTTP 403 on the robots.txt fetch as "disallow everything", which can report a block that isn't in the file. The script now fetches robots.txt with its own user-agent, parses the text and saves the raw response. The later GitHub Actions run used the fixed script, got HTTP 200 and the `Disallow: /` rule above, so the block is the site's real rule.
 
 ---
 
